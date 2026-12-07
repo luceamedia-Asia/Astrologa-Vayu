@@ -330,7 +330,7 @@
 <blockquote data-i18n="k164">“Cuando te conoces, todo comienza a cambiar.”</blockquote>
 <p data-i18n="k165">La astrología védica puede ofrecerte un mapa simbólico para la reflexión, la consciencia y una dirección de vida más alineada contigo.</p>
 </section>
-<!-- TESTIMONIOS: sustituir por opiniones reales de clientas antes de publicar -->
+<!-- TESTIMONIOS: sustituir por opiniones reales de clientas antes de publicar. Formulario #opinion: envía la opinión por WhatsApp; Asia la aprueba y se añade aquí a mano. -->
 <section class="testi" id="testimonios">
 <p class="eyebrow" data-i18n="k166">✦ Testimonios</p>
 <h2 data-i18n="k167">Historias reales, vidas transformadas.</h2>
@@ -338,6 +338,28 @@
 <blockquote class="tq"><span class="stars">★★★★★</span><p data-i18n="k168">“Todo muy acertado.”</p><cite>— Manu</cite></blockquote>
 <blockquote class="tq"><span class="stars">★★★★★</span><p data-i18n="k169">“Descubrí mi dirección y comprendí patrones que llevaba años repitiendo.”</p><cite>— Ana L.</cite></blockquote>
 <blockquote class="tq"><span class="stars">★★★★★</span><p data-i18n="k170">“La consulta me ayudó a reconectar conmigo misma y reconocer mis talentos.”</p><cite>— Carla R.</cite></blockquote>
+</div>
+<div class="review" id="opinion">
+<p class="eyebrow">✦ Tu opinión</p>
+<h3>¿Has trabajado conmigo? Comparte tu opinión</h3>
+<p class="review-intro">Si ya recibiste tu lectura, me encantará saber cómo te ha ido. Tu opinión me llega por WhatsApp y, con tu permiso, la publico en esta página.</p>
+<form class="review-form" id="review-form" novalidate>
+<fieldset class="review-stars">
+<legend>Tu valoración</legend>
+<div class="star-input">
+<input id="star5" name="stars" type="radio" value="5"/><label for="star5" title="5 estrellas"><span class="sr">5 estrellas</span>★</label>
+<input id="star4" name="stars" type="radio" value="4"/><label for="star4" title="4 estrellas"><span class="sr">4 estrellas</span>★</label>
+<input id="star3" name="stars" type="radio" value="3"/><label for="star3" title="3 estrellas"><span class="sr">3 estrellas</span>★</label>
+<input id="star2" name="stars" type="radio" value="2"/><label for="star2" title="2 estrellas"><span class="sr">2 estrellas</span>★</label>
+<input id="star1" name="stars" type="radio" value="1"/><label for="star1" title="1 estrella"><span class="sr">1 estrella</span>★</label>
+</div>
+</fieldset>
+<label class="review-field"><span>Tu nombre</span><input autocomplete="given-name" id="review-name" maxlength="40" name="name" placeholder="Por ejemplo: Ana L." required type="text"/></label>
+<label class="review-field"><span>Tu comentario</span><textarea id="review-text" maxlength="600" name="comment" placeholder="¿Qué te ha aportado la lectura?" required rows="5"></textarea></label>
+<label class="consent-check review-consent"><input id="review-ok" required type="checkbox"/> <span>Acepto que mi nombre y mi opinión se publiquen en esta web. He leído la <a href="/politica-de-privacidad" target="_blank">Política de privacidad</a>.</span></label>
+<p aria-live="polite" class="review-error" id="review-error"></p>
+<button class="btn" type="submit">Enviar mi opinión</button>
+</form>
 </div>
 </section>
 <section class="benefits">
@@ -393,6 +415,29 @@
   modal.querySelector('.consent-close').addEventListener('click',close);
   modal.addEventListener('click',function(e){if(e.target===modal)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('review-form');if(!f)return;
+  var err=document.getElementById('review-error');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var st=f.querySelector('input[name="stars"]:checked'),
+        name=document.getElementById('review-name').value.trim(),
+        text=document.getElementById('review-text').value.trim(),
+        ok=document.getElementById('review-ok').checked;
+    if(!st){err.textContent='Elige de 1 a 5 estrellas.';return}
+    if(!name){err.textContent='Escribe tu nombre.';return}
+    if(!text){err.textContent='Escribe tu comentario.';return}
+    if(!ok){err.textContent='Marca la casilla para que pueda publicar tu opinión.';return}
+    err.textContent='';
+    var n=+st.value,msg='Hola Asia, quiero dejar mi opinión para la web:\n\n'+
+      'Valoración: '+'★'.repeat(n)+'☆'.repeat(5-n)+' ('+n+'/5)\n'+
+      'Nombre: '+name+'\n'+'Opinión: '+text+'\n\n'+
+      'Acepto que se publique en astrologavayu.es.';
+    window.open('https://wa.me/48513667505?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
 })();
 </script>
 </body>

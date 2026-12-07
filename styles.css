@@ -242,3 +242,29 @@ body.consent-open{overflow:hidden}
 .about-ask strong{color:#3a2412;font-weight:500}
 @media(max-width:1050px){.about-cols{grid-template-columns:1fr;gap:0}}
 @media(max-width:700px){.split-photo{position:static;order:-1;padding:50px 0 0}.about-stats strong{font-size:24px}.about-stats span{font-size:10.5px}}
+
+/* Formulario de opiniones */
+.review{max-width:640px;margin:70px auto 0;padding:44px 40px;border:1px solid #4f3f26;border-radius:18px;background:linear-gradient(160deg,#17131f,#0c0a10);text-align:left}
+.review .eyebrow{text-align:center}
+.review h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:36px;line-height:1.15;text-align:center;margin:12px 0 10px;color:var(--ink)}
+.review-intro{text-align:center;color:#cdbf9f;font-size:15px;line-height:1.6;margin:0 0 28px}
+.review-form{display:flex;flex-direction:column;gap:20px}
+.review-stars{border:0;padding:0;margin:0;text-align:center}
+.review-stars legend{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 auto 6px}
+.star-input{display:inline-flex;flex-direction:row-reverse;gap:6px}
+.star-input input{position:absolute;opacity:0;width:1px;height:1px}
+.star-input label{font-size:38px;line-height:1;color:#4a3d28;cursor:pointer;transition:color .15s,transform .15s}
+.star-input label:hover,.star-input label:hover~label,.star-input input:checked~label{color:var(--gold)}
+.star-input label:hover{transform:scale(1.12)}
+.star-input input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.review-field{display:flex;flex-direction:column;gap:8px}
+.review-field span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.review-field input,.review-field textarea{font:inherit;font-size:16px;color:var(--ink);background:#0a0910;border:1px solid #4f3f26;border-radius:10px;padding:14px 16px;resize:vertical}
+.review-field input::placeholder,.review-field textarea::placeholder{color:#7d6f57}
+.review-field input:focus,.review-field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #e9bf5f33}
+.review-consent{margin:0;color:#cdbf9f;font-size:14px;line-height:1.5}
+.review-consent a{color:var(--gold)}
+.review-error{min-height:1em;margin:0;color:#f0a37c;font-size:14px}
+.review-form .btn{align-self:center;border:0;cursor:pointer;font-family:inherit}
+@media(max-width:700px){.review{padding:32px 20px;margin-top:50px}.review h3{font-size:28px}.star-input label{font-size:34px}}
