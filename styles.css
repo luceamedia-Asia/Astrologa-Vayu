@@ -62,7 +62,8 @@ h1,h2,h3,blockquote{font-family:'Cormorant Garamond',Georgia,serif;font-weight:5
 /* opinie */
 .testi{background:#0d0b12;padding:100px 8%;text-align:center}
 .testi h2{font-size:52px;margin:14px 0 40px}
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1150px;margin:auto}
+.tgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:1150px;margin:auto}
+.tgrid .tq{flex:0 1 370px}
 .tq{border:1px solid #4f3f26;border-radius:14px;padding:30px;text-align:left;background:linear-gradient(160deg,#17131f,#0c0a10);margin:0}
 .stars{color:var(--gold);letter-spacing:4px}
 .tq p{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;line-height:1.35;margin:12px 0 18px}
